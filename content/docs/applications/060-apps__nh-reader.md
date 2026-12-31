@@ -3,9 +3,9 @@ order: 60
 path: "apps/nh-reader"
 group: "Applications"
 title: "NH Reader"
-summary: "Desktop and Android manga reader with an asymmetric dashboard and on-device SQLite store."
+summary: "Desktop and mobile doujin reader for nhentai.net with an asymmetric dashboard and on-device SQLite store."
 ---
-A fast, device-themed reading experience backed by an on-device SQLite cache on a dedicated Rust worker thread. It runs the native nhentai.net site underneath — login, bookmarks, and sessions work directly.
+A fast, device-themed doujin reader backed by an on-device SQLite cache on a dedicated Rust worker thread. It wraps the native `nhentai.net` site underneath — login, bookmarks, and sessions work directly.
 
 :::features
 **Scoped ad blocking**

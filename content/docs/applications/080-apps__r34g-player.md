@@ -3,23 +3,23 @@ order: 80
 path: "apps/r34g-player"
 group: "Applications"
 title: "R34G Player"
-summary: "High-density gallery viewer and player with dynamic grids and keyboard navigation."
+summary: "Video streaming app for rule34gen.com with owned listing grids, best-quality downloads, and local playback."
 ---
-High-density gallery browsing with tag filtering, fast keyboard navigation, and local library caching, wrapping the live Rule34Gen site.
+A focused video streaming app wrapping the live `rule34gen.com` site (sister site to `rule34video.com`) with intact native login, playback, and an owned listing grid plus local-first downloads.
 
 :::features
-**Dynamic grids**
-Auto-fill card grids sized to your viewport width.
+**Dynamic video grids**
+Auto-fill card grids sized to your viewport width with exact full rows.
 
-**Tag filtering & pagination**
-Controls that never clip or overflow on narrow windows.
+**Best-quality downloads & local playback**
+Downloads save into your Videos folder via parallel ranged fetch, and downloaded copies play locally first.
 
 **Scoped ad blocking**
 Ad blocking scoped strictly to excess wrapper-induced ads.
 :::
 
 :::callout
-All favorites, history, and preferences stay strictly on your device.
+All downloads, history, and preferences stay strictly on your device.
 :::
 
 | At a glance |  |
