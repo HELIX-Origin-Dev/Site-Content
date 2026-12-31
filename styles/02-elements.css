@@ -1,0 +1,8 @@
+body {
+  font-family: var(--hx-font-sans);
+  background: var(--hx-bg);
+  color: var(--hx-text);
+  line-height: 1.6;
+}
+code, pre { font-family: var(--hx-font-mono); }
+img { max-width: 100%; }

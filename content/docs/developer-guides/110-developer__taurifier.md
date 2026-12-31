@@ -1,0 +1,39 @@
+---
+order: 110
+path: "developer/taurifier"
+group: "Developer Guides"
+title: "Taurifier Framework"
+summary: "Core Tauri v2 desktop and Android app toolkit, build pipeline, and security defaults."
+---
+**Taurifier** standardizes how HELIX Origin applications are scaffolded, themed, secured, and packaged across Linux, Windows, and Android. It is a pure webwrapper generator: a naked profile (site URL only) builds and launches exactly like stock `tauri init` plus the runtime overlay, and every extra capability is opt-in per profile from its manifest.
+
+:::features
+**Thin composition roots**
+Services and IPC handlers wire up cleanly in one place.
+
+**Pure core logic**
+Unit-testable logic separated from OS, DOM, and network shells.
+
+**Secured by default**
+Strict CSP, scoped capability files, and deny-by-default permission handlers.
+
+**Companion crates & plugins**
+Opt-in Tauri plugins and crates live in their own repositories under the Taurifier `Plugins` and `Crates` groups (for example the universal `helix-download-engine` and `taurifier-adblock`), resolved per manifest declaration — see *HELIX Download Engine* below. Shell frontends are generated from the profile (manifest + injects + styles + small shell scripts) with the vanilla template shell as the reference implementation and thin per-framework adapters; see the Taurifier roadmap for the shell-generation plan.
+:::
+
+### Pipeline at a glance
+
+| Step | What happens |
+| --- | --- |
+| **Resolve** | The profile `manifest.json` is the configuration source — every declared field passes through generically; only `--name`/`--url` CLI overrides remain. |
+| **Scaffold** | Stock `tauri init` creates the workspace; no prebuilt app tree and no bundled framework variants. |
+| **Overlay** | Only the Taurifier runtime is overlaid (template `src/`, config, per-OS `Tauri.<os>.toml` files, injects, options). |
+| **Build** | Loose app binary by default (`--nobundle`); installers only when bundle targets are requested. Binaries land under `src-tauri/target/release/`. |
+
+:::callout
+**Opt-in feature modules:** generic template capabilities stay off by default and are enabled per profile from its manifest only — e.g. tray now-playing text, collapsible mini windows, an owned shell child webview (`ownedWebview`), scoped ad blocking (`adguardScope`), and a native MPRIS player (`nativeMpris`) for sites that never engage a media session. The manifest is the configuration source: the only CLI overrides left are app name and URL. Naked profiles behave exactly as plain webwrappers.
+:::
+
+:::callout
+**Online catalogue:** per-app profile repos live under `HELIX-Origin/Taurifier/Catalogue` on GitLab and are wrapped from a local directory (building an app by bare slug was removed in Taurifier 55.8.0 — the catalogue is the online store, not a build input); releases and icons serve from `/catalog/releases.json` and `/catalog/icon/{slug}.png`, and builders resolve companion-crate git URLs through `/catalog/repos.json` (org-token authenticated). The old premade-profiles repo is retired and unused.
+:::

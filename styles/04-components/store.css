@@ -1,0 +1,131 @@
+:root {
+  --hx-accent: #38bdf8;
+  --hx-accent-strong: #0284c7;
+}
+body {
+  background: radial-gradient(960px 420px at 80% -80px, rgba(56, 189, 248, 0.16), transparent 60%), var(--hx-bg);
+}
+.store-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px clamp(16px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.store-brand { font-weight: 800; font-size: 1.05rem; color: var(--hx-text); text-decoration: none; margin-right: 6px; }
+.store-brand span { color: var(--hx-accent); }
+.store-search {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  color: var(--hx-text);
+  font-size: 0.9rem;
+}
+.store-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  color: var(--hx-text);
+  font-size: 0.88rem;
+}
+.store-wrap { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 28px) 60px; }
+.store-hero {
+  border-radius: var(--hx-radius-xl);
+  border: 1px solid var(--hx-border);
+  background: linear-gradient(125deg, #122136, #0d1624);
+  padding: clamp(22px, 3.5vw, 34px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+.store-hero-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px;
+  flex-shrink: 0;
+}
+.store-hero-copy { flex: 1; min-width: 240px; }
+.store-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hx-accent);
+}
+.store-hero h1 { margin: 4px 0 6px; font-size: clamp(1.45rem, 2.4vw, 2rem); }
+.store-hero p { margin: 0; color: #bed0e7; max-width: 60ch; font-size: 0.95rem; }
+.store-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.store-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.store-cat-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  color: var(--hx-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.store-cat-pill:hover { color: var(--hx-text); border-color: var(--hx-accent); }
+.store-cat-pill.is-active { background: var(--hx-accent-strong); border-color: var(--hx-accent-strong); color: #fff; }
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.store-card {
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.store-card:hover { border-color: var(--hx-accent); transform: translateY(-2px); }
+.store-card-head { display: flex; align-items: center; gap: 12px; }
+.store-card-icon { width: 48px; height: 48px; border-radius: 12px; object-fit: contain; flex-shrink: 0; }
+.store-card-meta { min-width: 0; flex: 1; }
+.store-card-meta h2 { margin: 0; font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.store-ver { font-size: 0.76rem; color: var(--hx-ok); font-weight: 600; }
+.store-card-desc {
+  margin: 0;
+  color: var(--hx-muted);
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.store-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.store-badge {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface-elevated);
+  color: var(--hx-muted);
+}
+.store-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.store-pager { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 22px; }
+.store-note {
+  margin-top: 32px;
+  padding: 18px 20px;
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+}
+.store-note h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.store-note p { margin: 0 0 12px; color: var(--hx-muted); font-size: 0.88rem; }

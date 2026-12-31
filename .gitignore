@@ -1,0 +1,15 @@
+# Agent and local tooling
+/.opencode/
+AGENTS.md
+HANDOFF.md
+CLAUDE.md
+/.cursor/
+/.continue/
+
+# Environment and logs
+.env*
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
