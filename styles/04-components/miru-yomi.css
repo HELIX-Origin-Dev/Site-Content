@@ -1,0 +1,167 @@
+/* ITCSS Layer 4 — Components: MiruYomi Product Homepage */
+body {
+  background: radial-gradient(1100px 520px at 50% -120px, var(--hx-accent-bg), transparent 62%), var(--hx-bg);
+  color: var(--hx-text);
+  font-family: var(--hx-font-sans);
+}
+.my-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: rgba(9, 13, 22, 0.84);
+  border-bottom: 1px solid var(--hx-border);
+}
+.my-topbar-inner {
+  width: min(1140px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+}
+.my-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--hx-text);
+}
+.my-brand img { width: 34px; height: 34px; border-radius: 9px; }
+.my-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.my-nav a { text-decoration: none; color: var(--hx-text-soft); }
+.my-nav a:hover { color: var(--hx-text); }
+.my-wrap { width: min(1140px, calc(100% - 32px)); margin: 0 auto; padding-bottom: 48px; }
+.my-hero { padding: 56px 0 28px; text-align: center; }
+.my-eyebrow {
+  display: inline-flex;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  background: var(--hx-accent-bg);
+  color: var(--hx-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.my-hero h1 {
+  margin: 0 auto 16px;
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 5vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+.my-hero-lead {
+  margin: 0 auto 24px;
+  max-width: 62ch;
+  font-size: 1.1rem;
+  color: var(--hx-muted);
+}
+.my-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.my-platforms {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.my-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  color: var(--hx-text-soft);
+  font-size: 0.8rem;
+}
+.my-hero-frame {
+  margin: 34px 0 0;
+  border-radius: var(--hx-radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+}
+.my-hero-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.my-stats {
+  margin: 32px 0 18px;
+  padding: 22px 18px;
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
+  text-align: center;
+}
+.my-stats strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+.my-stats span { font-size: 0.86rem; color: var(--hx-muted); }
+.my-body { display: grid; gap: 14px; padding: 12px 0 32px; }
+.my-body h3 { margin: 26px 0 6px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -0.02em; }
+.my-body p { margin: 0; max-width: 72ch; color: var(--hx-text-soft); }
+.my-md-img {
+  display: block;
+  width: min(880px, 100%);
+  height: auto;
+  margin: 10px 0 12px;
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.36);
+}
+.my-body .doc-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 14px;
+  margin: 10px 0;
+}
+.my-body .doc-feature {
+  padding: 20px;
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+}
+.my-body .doc-feature p { margin-top: 6px; font-size: 0.94rem; color: var(--hx-muted); }
+.my-repo-box {
+  padding: 22px;
+  border-radius: var(--hx-radius-lg);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.my-repo-url {
+  display: block;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--hx-radius-md);
+  border: 1px solid var(--hx-border);
+  background: var(--hx-surface-2);
+  font-family: var(--hx-font-mono);
+  word-break: break-all;
+}
+.my-footer {
+  margin-top: 28px;
+  border-top: 1px solid var(--hx-border);
+  padding: 24px 0 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: var(--hx-muted);
+}
+.my-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.my-footer a { text-decoration: none; color: var(--hx-text-soft); }
+.my-footer a:hover { color: var(--hx-text); text-decoration: underline; }
