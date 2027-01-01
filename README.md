@@ -1,5 +1,13 @@
 # Site Content
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/branding/banners/readme-banner-1280x320-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./.github/branding/banners/readme-banner-1280x320-light.png">
+    <img src="./.github/branding/banners/readme-banner-1280x320-dark.png" alt="Site Content" width="100%" />
+  </picture>
+</p>
+
 Source of truth for the public **HELIX Origin** web properties (`www`, `store`, and `docs`). Content is edited here in Markdown, modular ITCSS stylesheets, and plain client scripts, then synced into Cloudflare KV for Edge Services Workers to serve without redeploying Worker code.
 
 ## 📂 Repository Layout
