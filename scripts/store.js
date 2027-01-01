@@ -42,6 +42,21 @@
     return cols * 3;
   }
 
+  const CATEGORY_LABELS = {
+    ai: 'AI & Agents',
+    apps: 'Apps',
+    games: 'Games & Launchers',
+    media: 'Media',
+    music: 'Music',
+    productivity: 'Productivity',
+    reading: 'Reading & Galleries',
+    video: 'Video',
+  };
+
+  function formatCategoryLabel(key) {
+    return CATEGORY_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1);
+  }
+
   function renderCats() {
     const cats = Array.from(new Set(apps.map((a) => (a.category || 'apps').toLowerCase()))).sort();
     catsEl.textContent = '';
@@ -56,7 +71,7 @@
       catsEl.append(btn);
     };
     addPill('all', 'All Apps');
-    for (const c of cats) addPill(c, c.charAt(0).toUpperCase() + c.slice(1));
+    for (const c of cats) addPill(c, formatCategoryLabel(c));
   }
 
   function renderSpotlight(app) {
