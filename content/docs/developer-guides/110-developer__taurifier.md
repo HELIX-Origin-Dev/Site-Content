@@ -20,9 +20,9 @@ Strict CSP, scoped capability files, and deny-by-default permission handlers.
 **Companion crates & plugins**
 Opt-in pure-Rust crates and Tauri v2 plugins live in their own public repositories under the Taurifier `Crates` and `Plugins` groups on GitLab, resolved per `taurifier.json` declaration:
 - **Crates:** `taurifier-crate-adshield`, `taurifier-crate-archive`, `taurifier-crate-cache`, `taurifier-crate-metadata` (19 built-in free/keyed providers + custom `MetadataProvider` registry), `taurifier-crate-process`, `taurifier-crate-vault`, and `taurifier-crate-worker`.
-- **Plugins:** `taurifier-plugin-discord-rpc`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`.
+- **Plugins:** `taurifier-plugin-compat`, `taurifier-plugin-discord-rpc`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`.
 
-Custom-shell frontends and extensions are generated directly from the profile (`scripts/frontend/` and `scripts/shell/{hosts,platform,rust,capabilities.json,resources}`) using `template/shell-framework/` (including reusable `windows.rs`, `macos.rs`, `linux.rs`, and shared `mobile.rs` templates) so apps build with zero manual edits to generated `src/` or `src-tauri/`. Taurifier automatically generates Tauri v2 ACL permission files and `main`-scoped capability grants for every profile extension command (`stamp_extension_permissions`), registers `singleInstance` ahead of plugins and custom URI schemes, and keeps owned-webview navigation/popup guards strictly universal (`host + path` `internalUrls` matching plus `adblock` checks).
+Custom-shell frontends and extensions are declared directly in the profile (`styles/`, `shell/inject/`, `shell/frontend/`, and `shell/backend/{hosts,platform,rust,capabilities.json,Cargo.extra.toml,resources}`, plus root `package.json`) using `template/shell-framework/` (including reusable `windows.rs`, `macos.rs`, `linux.rs`, and shared `mobile.rs` templates) so apps build with zero manual edits to generated `src/` or `src-tauri/`. Taurifier automatically generates Tauri v2 ACL permission files and `main`-scoped capability grants for every profile extension command (`stamp_extension_permissions`), registers `singleInstance` ahead of plugins and custom URI schemes, auto-discovers `shell/inject/**/*.{css,js,mjs}`, and keeps owned-webview navigation/popup guards strictly universal (`host + path` `internalUrls` matching plus `adblock` checks).
 :::
 
 ### Pipeline at a glance
@@ -35,7 +35,7 @@ Custom-shell frontends and extensions are generated directly from the profile (`
 | **Build** | Loose app binary by default (`--nobundle`); installers only when bundle targets are requested. Binaries land under `src-tauri/target/release/`. |
 
 :::callout
-**Opt-in feature modules:** generic template capabilities stay off by default and are enabled per profile from `taurifier.json` — e.g. tray now-playing text, an owned shell child webview (`ownedWebview`), scoped ad blocking (`adguardScope`), separate-process tray residency (`taurifier-plugin-tray`), and native MPRIS media controls (`taurifier-plugin-mpris`). Naked profiles behave exactly as plain webwrappers, and the CLI only wraps profiles or passes through native `tauri` subcommands.
+**Opt-in feature modules:** generic template capabilities stay off by default and are enabled per profile from `taurifier.json` — e.g. tray now-playing text, an owned shell child webview (`ownedWebview`), scoped ad blocking (`adguardScope`), separate-process tray residency (`taurifier-plugin-tray`), native MPRIS media controls (`taurifier-plugin-mpris`), and cross-OS Windows compatibility launching (`taurifier-plugin-compat`). Naked profiles behave exactly as plain webwrappers, and the CLI only wraps profiles or passes through native `tauri` subcommands.
 :::
 
 :::callout

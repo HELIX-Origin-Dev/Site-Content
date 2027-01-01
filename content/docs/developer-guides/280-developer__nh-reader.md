@@ -4,34 +4,35 @@ path: "developer/nh-reader"
 parent: "developer/applications"
 group: "Developer Guides"
 title: "NH Reader"
-summary: "Native nhentai.net wrapper profile, inject workflow, and local checks."
+summary: "Declarative Taurifier custom-shell nhentai.net reader, native login, and CBZ downloads."
 ---
-NH Reader is a Taurifier profile: the live nhentai.net site runs in the platform webview with its own login and bookmarks, enhanced only by profile injects — there is no standalone app codebase in the repo.
+NH Reader is a declarative Taurifier custom-shell profile (`taurifier.json`, `styles/`, `shell/inject/`, `shell/frontend/`, `shell/backend/`): it renders a custom frosted-glass reader UI backed by embedded native session login, local SQLite caching, and parallel per-page CBZ pack downloads.
 
 ### State Model
 
 Authoritative library, settings, and download queue state live in memory for instant rendering and hydrate asynchronously from SQLite on startup.
 
-### Commands & workflow
+### Commands & Workflow
 
 ```
-npm ci
+taurifier "NH Reader" "https://nhentai.net" ./taurifier.json --out ./app
+cd ./app
+npm install
 npm run typecheck
 npm run build
-cargo check --manifest-path src-tauri/Cargo.toml
 ```
 
 :::features
-**Edit the profile**
-`manifest.json` is the whole app definition (URL, windows, tray, ad blocking, inject list, `targetPlatforms`); enhancements live in `inject/*.js` (ad removal, gallery grid fill, reader view, download pack, app chrome).
+**Declarative Profile**
+`taurifier.json` configures window, tray, ad blocking (`adguardScope`), plugins, and target platforms; UI components live in `shell/frontend/`, themes in `styles/`, site hooks in `shell/inject/`, and Rust backend extensions in `shell/backend/`.
 
-**Compile the userstyle**
-Styling comes from `styles/*.scss`; recompile with `node scripts/compile-userstyle.js` and commit the regenerated `inject/nh-userstyle.css` with it.
+**Native Login & Downloads**
+Authentication runs inside the native webview with session cookies synced to the app shell, and CBZ archives pack downloaded pages into the user-configurable download folder.
 
-**Regenerate & build**
-`taurifier . --out ./app` regenerates the disposable workspace (never edited or committed directly); `taurifier --build ./app` builds the manifest-declared platform legs.
+**Regenerate & Build**
+Taurifier regenerates the disposable workspace (`./app`) cleanly with zero manual edits to generated `src/` or `src-tauri/`.
 :::
 
 :::callout
-Ad blocking is scoped strictly to excess wrapper-induced ads (`adguardScope`), downloads save through the template download manager with save-as prompts, and releases run through HELIX Forge (`slug=nh-reader`), rc-first.
+Releases run through HELIX Forge (`slug=nh-reader`), which installs frontend dependencies inside the generated workspace automatically.
 :::

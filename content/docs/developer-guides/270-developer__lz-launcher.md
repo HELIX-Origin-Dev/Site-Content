@@ -4,32 +4,34 @@ path: "developer/lz-launcher"
 parent: "developer/applications"
 group: "Developer Guides"
 title: "LZ Launcher"
-summary: "React/Vite frontend, Tauri v2 Rust crate, and Git LFS resources."
+summary: "Declarative Taurifier custom-shell game launcher, dual auth, and Linux UMU + Proton."
 ---
-LZ Launcher is the one standalone app in this section: a hybrid shell (custom React frontend) that owns a native-rendered LewdZone Discovery webview, with a local-only manifest-tracked library. Desktop-only — no Android/iOS builds.
+LZ Launcher is a desktop-only declarative Taurifier profile (`taurifier.json`, `styles/`, `shell/inject/`, `shell/frontend/`, `shell/backend/`): a custom frosted-glass storefront and launcher for LewdZone with dual login (Username/Email + Password and compact Google/Discord OAuth popup), fast ranged downloads, local manifest-tracked library scanning, and bundled SHA-256-pinned `umu-run` + Proton support on Linux. No Android/iOS builds.
 
 ### Commands
 
 ```
-npm ci
+taurifier "LZ Launcher" "https://lewdzone.com" ./taurifier.json --out ./app
+cd ./app
+npm install
 npm run typecheck
 npm run build
-cargo check --manifest-path src-tauri/Cargo.toml
+cargo build --features tauri/custom-protocol
 ```
 
 ### Workflow
 
 :::features
-**Frontend**
-React + Vite in `src/renderer`; the bridge in `src/bridge` is the only Tauri invoke surface. Builds go through the hash-gated wrapper (`scripts/build-frontend.mjs`) so repeat builds skip the Vite rebuild.
+**Frontend (`shell/frontend/`, `styles/`)**
+React + TypeScript + modular SCSS staged directly into `<out>/` and `<out>/src/styles/` by Taurifier. Dynamic `useGridColumns` layout keeps catalog grids flush (`cols × 4`) above a non-overlapping 3-column floating pill dock.
 
-**Backend**
-Tauri v2 Rust crate in `src-tauri`; state persists through the template SQLite worker, heavy work runs on background threads, and per-OS behaviour lives in cfg-gated `platform/` modules.
+**Backend (`shell/backend/`)**
+Rust extensions, per-OS hooks (`platform/{linux,windows,macos}.rs`), capabilities, and bundled resources staged into `<out>/src-tauri/`. On Linux, bundled `umu-run 1.4.4` launches Windows `.exe` builds in isolated `{slug}/data/proton-prefix` folders with live launch-status pills and persistent `proton-<slug>.log` output.
 
-**Release gate**
-Before any tag: `node scripts/release-gate.mjs` must PASS (clean-semver mirrors in sync, no tracked build output, changelog section present, `cargo fetch --locked` resolves, typecheck + Rust check green with warnings as errors).
+**Auth & Downloads**
+Username/Password and compact `500×680` Google/Discord OAuth popups run inside the native webview to keep CSRF and PKCE cookies first-party; downloads run through `taurifier-plugin-download-engine` with instant pause and delete.
 :::
 
 :::callout
-Note that bundled archive utilities under `src-tauri/resources/` are tracked with **Git LFS**, and Rust crates compile under `RUSTFLAGS="-D warnings"` across Linux and Windows. Releases dispatch through HELIX Forge (`slug=lewdzone`), rc-first, then hourly-promoted to stable.
+Desktop-only (`linux`, `windows`, `macos`). Releases dispatch through HELIX Forge (`slug=lewdzone`).
 :::
