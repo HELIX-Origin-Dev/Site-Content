@@ -22,7 +22,7 @@ Opt-in pure-Rust crates and Tauri v2 plugins live in their own public repositori
 - **Crates:** `taurifier-crate-adshield`, `taurifier-crate-archive`, `taurifier-crate-cache`, `taurifier-crate-metadata` (19 built-in free/keyed providers + custom `MetadataProvider` registry), `taurifier-crate-process`, `taurifier-crate-vault`, and `taurifier-crate-worker`.
 - **Plugins:** `taurifier-plugin-discord-rpc`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`.
 
-Custom-shell frontends and extensions are generated directly from the profile (`scripts/frontend/` and `scripts/shell/{hosts,platform,rust,capabilities.json,resources}`) using `template/shell-framework/` (including reusable `windows.rs`, `macos.rs`, `linux.rs`, and shared `mobile.rs` templates) so apps build with zero manual edits to generated `src/` or `src-tauri/`.
+Custom-shell frontends and extensions are generated directly from the profile (`scripts/frontend/` and `scripts/shell/{hosts,platform,rust,capabilities.json,resources}`) using `template/shell-framework/` (including reusable `windows.rs`, `macos.rs`, `linux.rs`, and shared `mobile.rs` templates) so apps build with zero manual edits to generated `src/` or `src-tauri/`. Taurifier automatically generates Tauri v2 ACL permission files and `main`-scoped capability grants for every profile extension command (`stamp_extension_permissions`), registers `singleInstance` ahead of plugins and custom URI schemes, and keeps owned-webview navigation/popup guards strictly universal (`host + path` `internalUrls` matching plus `adblock` checks).
 :::
 
 ### Pipeline at a glance

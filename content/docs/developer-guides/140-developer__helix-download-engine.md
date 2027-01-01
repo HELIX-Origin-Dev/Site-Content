@@ -34,9 +34,9 @@ The engine core is app-agnostic; host-specific logic is a **provider** decision.
 | `download_delete` | Delete a downloaded item, confined to the library root. |
 | `site_page_request` | Serve one queued site-page fetch via the SQLite cache. |
 
-### Direct Multi-ID Mode (`v0.3.0`, opt-in `features = ["direct"]`)
+### Direct Multi-ID Mode (`v0.3.0+`, opt-in `features = ["direct"]`)
 
-Apps needing concurrent, resumable direct file downloads (`.part` + Range resume `206`/`416`, HTML/dangerous-ext guards, SHA-256/MD5 verification, speed limits, and per-ID cancel) enable `features = ["direct"]` (automatically enabled by Taurifier when `scripts/shell/hosts/*.rs` or `"directDownloads": true` is present).
+Apps needing concurrent, resumable direct file downloads (`.part` + Range resume `206`/`416`, `tcp_nodelay`, 2 MiB `BufWriter`, adaptive 4-segment parallel HTTP `Range` downloads for fresh uncapped files ≥ 16 MiB when `Accept-Ranges: bytes` is advertised, HTML/dangerous-ext guards, SHA-256/MD5 verification, speed limits, and per-ID cancel) enable `features = ["direct"]` (automatically enabled by Taurifier when `scripts/shell/hosts/*.rs` or `"directDownloads": true` is present).
 
 The plugin itself stays **strictly app- and host-agnostic**: it provides the `HostProvider` trait, thread-safe `HostRegistry`, shared HTTP/cookie/bot-gate/URL helpers (`src/hosts/common.rs`), and `init_with_hosts(providers)`. Consuming apps supply their own host provider modules under `scripts/shell/hosts/`.
 
