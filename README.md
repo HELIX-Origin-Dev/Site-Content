@@ -8,7 +8,7 @@
   </picture>
 </p>
 
-Source of truth for the public **HELIX Origin** web properties (`www`, `store`, and `docs`). Content is edited here in Markdown, modular ITCSS stylesheets, and plain client scripts, then synced into Cloudflare KV for **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** Workers to serve without redeploying Worker code.
+Public source of truth for the **HELIX Origin** web properties ([`www.helix-origin.club`](https://www.helix-origin.club/), [`store.helix-origin.club`](https://store.helix-origin.club/), and [`docs.helix-origin.club`](https://docs.helix-origin.club/)). Content is edited here in Markdown, modular ITCSS stylesheets, and plain client scripts, then synced into Cloudflare KV for **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** Workers to serve without redeploying Worker code. Engineering guidelines referenced in `content/docs/developer-guides/` live in the public **[HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards)** repository.
 
 ## 📂 Repository Layout
 
@@ -37,3 +37,4 @@ flowchart LR
 
 - Every change keeps the Edge Services Workers stateless and thin — Workers parse Markdown, compose ITCSS layers, attach scripts, and fall back to their bundled copy if KV is empty.
 - Custom Markdown directives supported in `content/`: `:::callout ... :::` and `:::features ... :::`.
+- Live sync runs via `.github/workflows/sites.yml` (`task=sync-content`) in **[HELIX Forge](https://github.com/HELIX-Origin-Dev/HELIX-Forge)**.

@@ -5,7 +5,7 @@ group: "Developer Guides"
 title: "HELIX Engineering Standards"
 summary: "Primary language-agnostic coding standards shared across every HELIX Origin project."
 ---
-Every repository adheres to one shared standard (`rules/helix-standards.md` in the HELIX Standards repo) covering naming, modularity, security, error handling, and verification — the single source of truth that per-language skills build on.
+Every repository adheres to one shared standard ([`rules/helix-standards.md`](https://github.com/HELIX-Origin-Dev/HELIX-Standards/blob/main/rules/helix-standards.md) in the public **[HELIX Standards](https://github.com/HELIX-Origin-Dev/HELIX-Standards)** repo) covering naming, modularity, security, error handling, and verification — the single source of truth that per-language skills build on.
 
 :::features
 **Naming & modularity**
