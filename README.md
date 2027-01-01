@@ -8,7 +8,7 @@
   </picture>
 </p>
 
-Source of truth for the public **HELIX Origin** web properties (`www`, `store`, and `docs`). Content is edited here in Markdown, modular ITCSS stylesheets, and plain client scripts, then synced into Cloudflare KV for Edge Services Workers to serve without redeploying Worker code.
+Source of truth for the public **HELIX Origin** web properties (`www`, `store`, and `docs`). Content is edited here in Markdown, modular ITCSS stylesheets, and plain client scripts, then synced into Cloudflare KV for **[Edge Services](https://gitlab.com/HELIX-Origin/edge-services)** Workers to serve without redeploying Worker code.
 
 ## 📂 Repository Layout
 
@@ -30,7 +30,7 @@ Source of truth for the public **HELIX Origin** web properties (`www`, `store`, 
 ```mermaid
 flowchart LR
   A["Edit Markdown / CSS / JS"] --> B["Push to Site-Content"]
-  B --> C["HELIX-Forge Sync Workflow"]
+  B --> C["HELIX-Forge sites.yml (sync-content)"]
   C --> D["Cloudflare KV (site_content:v1)"]
   D --> E["Edge Services Workers Serve Live Pages"]
 ```
