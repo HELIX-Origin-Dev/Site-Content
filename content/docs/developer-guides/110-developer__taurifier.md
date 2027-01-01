@@ -18,20 +18,20 @@ Unit-testable logic separated from OS, DOM, and network shells.
 Strict CSP, scoped capability files, and deny-by-default permission handlers.
 
 **Companion crates & plugins**
-Opt-in Tauri plugins and crates live in their own repositories under the Taurifier `Plugins` and `Crates` groups (for example the universal `helix-download-engine` and `taurifier-adblock`), resolved per manifest declaration — see *HELIX Download Engine* below. Shell frontends are generated from the profile (manifest + injects + styles + small shell scripts) with the vanilla template shell as the reference implementation and thin per-framework adapters; see the Taurifier roadmap for the shell-generation plan.
+Opt-in Tauri plugins and crates live in their own public repositories under the Taurifier `Plugins` and `Crates` groups (`taurifier-crate-adshield`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`), resolved per `taurifier.json` declaration. Shell frontends are generated from the profile (`taurifier.json` + injects + styles + small shell modules) using `template/shell-framework/` with the vanilla shell as the reference implementation.
 :::
 
 ### Pipeline at a glance
 
 | Step | What happens |
 | --- | --- |
-| **Resolve** | The profile `manifest.json` is the configuration source — every declared field passes through generically; only `--name`/`--url` CLI overrides remain. |
+| **Resolve** | The profile `taurifier.json` (fallback `manifest.json`) is the configuration source — every declared field passes through generically, and `targetUrl` is optional when a custom `shell` is declared. |
 | **Scaffold** | Stock `tauri init` creates the workspace; no prebuilt app tree and no bundled framework variants. |
 | **Overlay** | Only the Taurifier runtime is overlaid (template `src/`, config, per-OS `Tauri.<os>.toml` files, injects, options). |
 | **Build** | Loose app binary by default (`--nobundle`); installers only when bundle targets are requested. Binaries land under `src-tauri/target/release/`. |
 
 :::callout
-**Opt-in feature modules:** generic template capabilities stay off by default and are enabled per profile from its manifest only — e.g. tray now-playing text, collapsible mini windows, an owned shell child webview (`ownedWebview`), scoped ad blocking (`adguardScope`), and a native MPRIS player (`nativeMpris`) for sites that never engage a media session. The manifest is the configuration source: the only CLI overrides left are app name and URL. Naked profiles behave exactly as plain webwrappers.
+**Opt-in feature modules:** generic template capabilities stay off by default and are enabled per profile from `taurifier.json` — e.g. tray now-playing text, an owned shell child webview (`ownedWebview`), scoped ad blocking (`adguardScope`), separate-process tray residency (`taurifier-plugin-tray`), and native MPRIS media controls (`taurifier-plugin-mpris`). Naked profiles behave exactly as plain webwrappers, and the CLI only wraps profiles or passes through native `tauri` subcommands.
 :::
 
 :::callout

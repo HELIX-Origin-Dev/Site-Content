@@ -2,10 +2,10 @@
 order: 140
 path: "developer/helix-download-engine"
 group: "Developer Guides"
-title: "HELIX Download Engine"
+title: "Taurifier Plugin Download Engine"
 summary: "Universal modular Tauri download plugin: ranged fetch, provider host logic, SQLite site-page cache, scan-derived registry."
 ---
-**HELIX Download Engine** (slug `helix-download-engine`) is the universal Tauri v2 download plugin for wrapped-site shells. Sites do not hand files to the webview download pipeline — signed URLs redirect inline and session-less fetches are refused — so the plugin fetches queued downloads itself in Rust with the webview's own cookies, Referer, and stock user agent: parallel ranged chunks when the host honors ranges, single-stream otherwise.
+**Taurifier Plugin Download Engine** (slug `taurifier-plugin-download-engine`) is the universal Tauri v2 download plugin for wrapped-site shells. Sites do not hand files to the webview download pipeline — signed URLs redirect inline and session-less fetches are refused — so the plugin fetches queued downloads itself in Rust with the webview's own cookies, Referer, and stock user agent: parallel ranged chunks when the host honors ranges, single-stream otherwise.
 
 ### Modules
 
@@ -34,4 +34,4 @@ The engine core is app-agnostic; host-specific logic is a **provider** decision.
 | `download_delete` | Delete a downloaded item, confined to the library root. |
 | `site_page_request` | Serve one queued site-page fetch via the SQLite cache. |
 
-Consumed by declaring `"plugins": ["helix-download-engine"]` in a Taurifier manifest; the builder stamps the dependency, registration, and capability grant. Source: the `helix-download-engine` repository in the Taurifier Plugins group on GitLab.
+Consumed by declaring `"plugins": ["taurifier-plugin-download-engine"]` in `taurifier.json`; the builder stamps the dependency, registration, and capability grant. Source: the public `taurifier-plugin-download-engine` repository in the Taurifier `Plugins` group on GitLab.
