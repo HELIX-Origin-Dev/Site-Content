@@ -34,4 +34,18 @@ The engine core is app-agnostic; host-specific logic is a **provider** decision.
 | `download_delete` | Delete a downloaded item, confined to the library root. |
 | `site_page_request` | Serve one queued site-page fetch via the SQLite cache. |
 
-Consumed by declaring `"plugins": ["taurifier-plugin-download-engine"]` in `taurifier.json`; the builder stamps the dependency, registration, and capability grant. Source: the public `taurifier-plugin-download-engine` repository in the Taurifier `Plugins` group on GitLab.
+### Direct Multi-ID Mode (`v0.3.0`, opt-in `features = ["direct"]`)
+
+Apps needing concurrent, resumable direct file downloads (`.part` + Range resume `206`/`416`, HTML/dangerous-ext guards, SHA-256/MD5 verification, speed limits, and per-ID cancel) enable `features = ["direct"]` (automatically enabled by Taurifier when `scripts/shell/hosts/*.rs` or `"directDownloads": true` is present).
+
+The plugin itself stays **strictly app- and host-agnostic**: it provides the `HostProvider` trait, thread-safe `HostRegistry`, shared HTTP/cookie/bot-gate/URL helpers (`src/hosts/common.rs`), and `init_with_hosts(providers)`. Consuming apps supply their own host provider modules under `scripts/shell/hosts/`.
+
+| Command | Purpose |
+| --- | --- |
+| `direct_download_file` | Start a concurrent streaming download with optional hash checks and speed cap. |
+| `direct_download_cancel` | Cancel an active direct download by ID. |
+| `direct_download_dir` | Resolve the platform's default Downloads directory. |
+| `direct_list_providers` | List host providers registered by the consuming app. |
+| `direct_resolve_host` | Resolve a mirror URL through a registered `HostProvider`. |
+
+Consumed by declaring `"plugins": ["taurifier-plugin-download-engine"]` in `taurifier.json`; the builder stamps the dependency, registration, and capability grants (`:default`, plus explicit `allow-direct-*` grants when `direct` mode is enabled). Source: the public `taurifier-plugin-download-engine` repository in the Taurifier `Plugins` group on GitLab.

@@ -18,7 +18,11 @@ Unit-testable logic separated from OS, DOM, and network shells.
 Strict CSP, scoped capability files, and deny-by-default permission handlers.
 
 **Companion crates & plugins**
-Opt-in Tauri plugins and crates live in their own public repositories under the Taurifier `Plugins` and `Crates` groups (`taurifier-crate-adshield`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`), resolved per `taurifier.json` declaration. Shell frontends are generated from the profile (`taurifier.json` + injects + styles + small shell modules) using `template/shell-framework/` with the vanilla shell as the reference implementation.
+Opt-in pure-Rust crates and Tauri v2 plugins live in their own public repositories under the Taurifier `Crates` and `Plugins` groups on GitLab, resolved per `taurifier.json` declaration:
+- **Crates:** `taurifier-crate-adshield`, `taurifier-crate-archive`, `taurifier-crate-cache`, `taurifier-crate-metadata` (19 built-in free/keyed providers + custom `MetadataProvider` registry), `taurifier-crate-process`, `taurifier-crate-vault`, and `taurifier-crate-worker`.
+- **Plugins:** `taurifier-plugin-discord-rpc`, `taurifier-plugin-download-engine`, `taurifier-plugin-mpris`, and `taurifier-plugin-tray`.
+
+Custom-shell frontends and extensions are generated directly from the profile (`scripts/frontend/` and `scripts/shell/{hosts,platform,rust,capabilities.json,resources}`) using `template/shell-framework/` (including reusable `windows.rs`, `macos.rs`, `linux.rs`, and shared `mobile.rs` templates) so apps build with zero manual edits to generated `src/` or `src-tauri/`.
 :::
 
 ### Pipeline at a glance
