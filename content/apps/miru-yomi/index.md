@@ -13,17 +13,21 @@ repoHeading: "Official Extension Repository"
 repoLead: "MiruYomi comes pre-configured with this official repository index. Community authors can follow the published JSON Schema to build and host their own extension repositories."
 ---
 
-### Built for Manga, Manhwa & Vertical Webtoons
-
+:::split
 ![Tablet displaying manga panels beside a phone showing a vertical color webtoon reader](/assets/reader-showcase.jpg)
 
+### Built for Manga, Manhwa & Vertical Webtoons
+
 Switch seamlessly between right-to-left manga spreads, left-to-right comics, single-page reading, and vertical webtoon scrolling across monitors, tablets, and phones. Reading history, resume progress, and offline download queues stay fast and organized without locking the UI.
+:::
+
+:::split reverse
+![Widescreen monitor showing an organized dark-mode local media library with progress bars](/assets/library-showcase.jpg)
 
 ### A Built-In Local Library Ready From Day One
 
-![Widescreen monitor showing an organized dark-mode local media library with progress bars](/assets/library-showcase.jpg)
-
 Your own CBZ archives, folder chapters, and local video files work immediately inside the Library tab with zero extensions required and no cloud account needed. Responsive grids adapt smoothly to any screen size, and an optional 18+ Adult Content gate stays off by default in Settings.
+:::
 
 ### Private, Modular, and Built Around You
 
